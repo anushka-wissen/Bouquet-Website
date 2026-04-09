@@ -1,23 +1,38 @@
 import { Bouquet } from './bouquet.model';
 
-/**
- * Order model — matches the Order entity from the Spring Boot backend.
- */
+export interface OrderItem {
+  id: number;
+  bouquet: Bouquet;
+  quantity: number;
+}
+
 export interface Order {
   id: number;
+  userId: number;
   customerName: string;
+  email: string;
   phone: string;
   address: string;
-  quantity: number;
   status: string;
-  bouquet: Bouquet;
+  orderItems: OrderItem[];
   createdAt: string;
 }
 
-/**
- * OrderRequest — what we send TO the backend when placing an order.
- * (matches OrderRequest.java DTO)
- */
+export interface CheckoutItemRequest {
+  bouquetId: number;
+  quantity: number;
+}
+
+export interface CheckoutRequest {
+  userId: number;
+  customerName: string;
+  email: string;
+  phone: string;
+  address: string;
+  items: CheckoutItemRequest[];
+}
+
+/** @deprecated Use CheckoutRequest instead */
 export interface OrderRequest {
   customerName: string;
   phone: string;

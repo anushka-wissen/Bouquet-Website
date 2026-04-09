@@ -121,6 +121,19 @@
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+  align-items: center;
+}
+
+.detail-actions .btn-lg {
+  flex: 1;
+  min-width: 160px;
+  text-align: center;
+}
+
+.btn-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
 }
 
 /* Error box */

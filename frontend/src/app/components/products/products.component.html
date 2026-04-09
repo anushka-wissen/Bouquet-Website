@@ -61,16 +61,11 @@
 
               <div class="product-footer">
                 <div class="product-price-block">
-                  <span class="product-price">${{ bouquet.price | number:'1.2-2' }}</span>
+                  <span class="product-price">₹{{ bouquet.price | number:'1.2-2' }}</span>
                   <span class="price-label">per bouquet</span>
                 </div>
                 <div class="product-actions">
-                  <a [routerLink]="['/products', bouquet.id]" class="btn btn-secondary btn-sm">
-                    Details
-                  </a>
-                  <a [routerLink]="['/products', bouquet.id]" class="btn btn-primary btn-sm">
-                    Add to Cart
-                  </a>
+                  <app-quantity-stepper [bouquetId]="bouquet.id" size="sm"></app-quantity-stepper>
                 </div>
               </div>
             </div>

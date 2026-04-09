@@ -1,0 +1,103 @@
+<div class="detail-page">
+  <div class="detail-container fade-in-up">
+
+    @if (loading) {
+      <div class="spinner-wrapper"><div class="spinner"></div></div>
+    } @else if (error && !order) {
+      <div class="error-card">
+        <p>{{ error }}</p>
+        <a routerLink="/profile" class="btn btn-primary btn-sm">Back to Profile</a>
+      </div>
+    } @else if (order) {
+
+      <!-- Back Link -->
+      <a routerLink="/profile" class="back-link">← Back to Profile</a>
+
+      <!-- Order Header -->
+      <div class="order-header">
+        <div>
+          <h1 class="order-title">Order #{{ order.id }}</h1>
+          <p class="order-date">Placed on {{ formatDate(order.createdAt) }}</p>
+        </div>
+        <span class="status-badge"
+          [class.status-processing]="order.status === 'PROCESSING'"
+          [class.status-shipped]="order.status === 'SHIPPED'"
+          [class.status-delivered]="order.status === 'DELIVERED'"
+          [class.status-cancelled]="order.status === 'CANCELLED'"
+        >{{ order.status }}</span>
+      </div>
+
+      @if (cancelSuccess) {
+        <div class="alert-success">Order has been cancelled successfully.</div>
+      }
+      @if (error) {
+        <div class="alert-error">{{ error }}</div>
+      }
+
+      <div class="detail-grid">
+        <!-- Items Section -->
+        <div class="section-card">
+          <h2 class="section-title">Items Ordered</h2>
+          <div class="items-list">
+            @for (item of order.orderItems; track item.id) {
+              <div class="item-row">
+                <img [src]="item.bouquet?.imageUrl" [alt]="item.bouquet?.name" class="item-img" />
+                <div class="item-info">
+                  <p class="item-name">{{ item.bouquet?.name }}</p>
+                  <p class="item-qty">Qty: {{ item.quantity }}</p>
+                </div>
+                <p class="item-price">₹{{ (item.bouquet?.price ?? 0) * item.quantity | number:'1.2-2' }}</p>
+              </div>
+            }
+          </div>
+          <hr />
+          <div class="total-row">
+            <span>Total</span>
+            <span class="total-price">₹{{ getOrderTotal() | number:'1.2-2' }}</span>
+          </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="details-sidebar">
+          <div class="section-card">
+            <h2 class="section-title">Delivery Details</h2>
+            <div class="detail-item">
+              <span class="detail-label">Name</span>
+              <span class="detail-value">{{ order.customerName }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Email</span>
+              <span class="detail-value">{{ order.email }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Phone</span>
+              <span class="detail-value">{{ order.phone }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Address</span>
+              <span class="detail-value">{{ order.address }}</span>
+            </div>
+          </div>
+
+          @if (canCancel()) {
+            <button
+              class="btn btn-danger w-100"
+              (click)="cancelOrder()"
+              [disabled]="cancelling"
+            >
+              @if (cancelling) {
+                Cancelling...
+              } @else {
+                Cancel Order
+              }
+            </button>
+          } @else if (order.status === 'SHIPPED') {
+            <p class="cancel-note">Order cannot be cancelled because it is shipped.</p>
+          } @else if (order.status === 'DELIVERED') {
+            <p class="cancel-note">Order cannot be cancelled because it is delivered.</p>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

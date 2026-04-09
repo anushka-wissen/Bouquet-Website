@@ -1,4 +1,4 @@
-# 🌸 Bloom & Thread — Crochet Bouquet Ordering Website
+# 🧶 WafflesKnit — Crochet Bouquet Ordering Website
 
 A complete full-stack web application for a crochet bouquet business.
 

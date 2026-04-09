@@ -59,6 +59,27 @@ export const routes: Routes = [
     title: 'Your Cart | WafflesKnit'
   },
   {
+    // Checkout: http://localhost:4200/checkout
+    path: 'checkout',
+    loadComponent: () =>
+      import('./components/checkout/checkout.component').then(m => m.CheckoutComponent),
+    title: 'Checkout | WafflesKnit'
+  },
+  {
+    // Customer profile: http://localhost:4200/profile
+    path: 'profile',
+    loadComponent: () =>
+      import('./components/profile/profile.component').then(m => m.ProfileComponent),
+    title: 'My Profile | WafflesKnit'
+  },
+  {
+    // Order detail: http://localhost:4200/orders/1
+    path: 'orders/:id',
+    loadComponent: () =>
+      import('./components/order-detail/order-detail.component').then(m => m.OrderDetailComponent),
+    title: 'Order Details | WafflesKnit'
+  },
+  {
     // Admin dashboard: http://localhost:4200/admin/dashboard
     // canActivate with authGuard prevents access if not logged in
     path: 'admin/dashboard',
@@ -66,6 +87,20 @@ export const routes: Routes = [
       import('./components/admin-dashboard/admin-dashboard.component').then(m => m.AdminDashboardComponent),
     canActivate: [authGuard],
     title: 'Admin Dashboard | WafflesKnit'
+  },
+  {
+    // About Us: http://localhost:4200/about
+    path: 'about',
+    loadComponent: () =>
+      import('./components/about/about.component').then(m => m.AboutComponent),
+    title: 'About Us | WafflesKnit'
+  },
+  {
+    // Contact Us: http://localhost:4200/contact
+    path: 'contact',
+    loadComponent: () =>
+      import('./components/contact/contact.component').then(m => m.ContactComponent),
+    title: 'Contact Us | WafflesKnit'
   },
   {
     // Catch-all: redirect unknown URLs to homepage

@@ -1,0 +1,135 @@
+<div class="checkout-page">
+  <div class="checkout-container fade-in-up">
+
+    <!-- Success State -->
+    @if (success) {
+      <div class="success-card">
+        <div class="success-icon">✅</div>
+        <h1>Order Placed Successfully!</h1>
+        <p class="order-id-text">Order #{{ orderId }}</p>
+        <p class="success-msg">Thank you for your purchase! Your order is being processed.</p>
+        <div class="success-actions">
+          <a routerLink="/products" class="btn btn-primary">Continue Shopping</a>
+          <a routerLink="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+      </div>
+    }
+
+    @else {
+      <h1 class="checkout-title">Checkout 🌸</h1>
+
+      @if (loading) {
+        <div class="spinner-wrapper"><div class="spinner"></div></div>
+      }
+
+      @else {
+        @if (error) {
+          <div class="alert-error">⚠️ {{ error }}</div>
+        }
+
+        <div class="checkout-content">
+          <!-- Form Section -->
+          <div class="checkout-form-section">
+            <h2 class="section-title">Delivery Details</h2>
+            <form (ngSubmit)="placeOrder()" class="checkout-form">
+              <div class="form-group">
+                <label for="customerName">Full Name *</label>
+                <input
+                  id="customerName"
+                  type="text"
+                  class="form-control"
+                  placeholder="Your full name"
+                  [(ngModel)]="form.customerName"
+                  name="customerName"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input
+                  id="email"
+                  type="email"
+                  class="form-control"
+                  placeholder="you@example.com"
+                  [(ngModel)]="form.email"
+                  name="email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Contact Number *</label>
+                <input
+                  id="phone"
+                  type="tel"
+                  class="form-control"
+                  placeholder="Your phone number"
+                  [(ngModel)]="form.phone"
+                  name="phone"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="address">Delivery Address *</label>
+                <textarea
+                  id="address"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Full delivery address"
+                  [(ngModel)]="form.address"
+                  name="address"
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary w-100"
+                [disabled]="placing"
+              >
+                @if (placing) {
+                  <span class="btn-spinner"></span> Placing Order...
+                } @else {
+                  Place Order
+                }
+              </button>
+            </form>
+          </div>
+
+          <!-- Order Summary Section -->
+          <div class="order-summary-section">
+            <h2 class="section-title">Order Summary</h2>
+            <div class="summary-items">
+              @for (item of cartItems; track item.bouquetId) {
+                <div class="summary-item">
+                  <img [src]="item.bouquetImageUrl" [alt]="item.bouquetName" class="summary-img" />
+                  <div class="summary-item-details">
+                    <p class="summary-item-name">{{ item.bouquetName }}</p>
+                    <p class="summary-item-qty">Qty: {{ item.quantity }}</p>
+                  </div>
+                  <p class="summary-item-price">₹{{ getItemTotal(item) | number:'1.2-2' }}</p>
+                </div>
+              }
+            </div>
+            <hr />
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>₹{{ getTotal() | number:'1.2-2' }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span>Free</span>
+            </div>
+            <hr />
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <span>₹{{ getTotal() | number:'1.2-2' }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

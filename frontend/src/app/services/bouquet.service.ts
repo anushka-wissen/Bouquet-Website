@@ -42,6 +42,20 @@ export class BouquetService {
   }
 
   /**
+   * GET /api/bouquets/all — fetches ALL bouquets including unavailable (admin only)
+   */
+  getAllBouquetsAdmin(): Observable<Bouquet[]> {
+    return this.http.get<Bouquet[]>(`${this.apiUrl}/all`);
+  }
+
+  /**
+   * PUT /api/bouquets/:id — updates an existing bouquet (admin only)
+   */
+  updateBouquet(id: number, bouquet: Partial<Bouquet>): Observable<Bouquet> {
+    return this.http.put<Bouquet>(`${this.apiUrl}/${id}`, bouquet);
+  }
+
+  /**
    * DELETE /api/bouquets/:id — removes a bouquet (admin only)
    */
   deleteBouquet(id: number): Observable<void> {

@@ -4,7 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BouquetService } from '../../services/bouquet.service';
 import { OrderService } from '../../services/order.service';
+import { AuthService } from '../../services/auth.service';
 import { Bouquet } from '../../models/bouquet.model';
+import { CheckoutRequest } from '../../models/order.model';
 
 @Component({
   selector: 'app-order-form',
@@ -20,9 +22,9 @@ export class OrderFormComponent implements OnInit {
   submitted = false;
   error = '';
 
-  // Form fields bound to inputs via [(ngModel)]
   form = {
     customerName: '',
+    email: '',
     phone: '',
     address: '',
     quantity: 1
@@ -32,10 +34,12 @@ export class OrderFormComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private bouquetService: BouquetService,
-    private orderService: OrderService
+    private orderService: OrderService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
+    this.form.customerName = this.authService.getCustomerName() || '';
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.bouquetService.getBouquetById(id).subscribe({
       next: (data) => { this.bouquet = data; this.loading = false; },
@@ -52,13 +56,16 @@ export class OrderFormComponent implements OnInit {
     this.submitting = true;
     this.error = '';
 
-    this.orderService.placeOrder({
+    const request: CheckoutRequest = {
+      userId: this.authService.getCustomerUserId()!,
       customerName: this.form.customerName,
+      email: this.form.email,
       phone: this.form.phone,
       address: this.form.address,
-      bouquetId: this.bouquet.id,
-      quantity: this.form.quantity
-    }).subscribe({
+      items: [{ bouquetId: this.bouquet.id, quantity: this.form.quantity }]
+    };
+
+    this.orderService.placeOrder(request).subscribe({
       next: () => {
         this.submitting = false;
         this.submitted = true; // Show success message

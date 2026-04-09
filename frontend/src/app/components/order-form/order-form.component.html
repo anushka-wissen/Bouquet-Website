@@ -66,6 +66,19 @@
             </div>
 
             <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                placeholder="e.g. priya@example.com"
+                [(ngModel)]="form.email"
+                name="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
               <label for="address">Delivery Address *</label>
               <textarea
                 id="address"
@@ -112,7 +125,7 @@
               <img [src]="bouquet.imageUrl" [alt]="bouquet.name" class="summary-img" />
               <div class="summary-info">
                 <p class="summary-name">{{ bouquet.name }}</p>
-                <p class="summary-unit">Unit Price: ${{ bouquet.price | number:'1.2-2' }}</p>
+                <p class="summary-unit">Unit Price: ₹{{ bouquet.price | number:'1.2-2' }}</p>
                 <div class="summary-qty">
                   <span>Quantity:</span>
                   <strong>{{ form.quantity }}</strong>
@@ -120,7 +133,7 @@
                 <div class="summary-divider"></div>
                 <div class="summary-total">
                   <span>Total</span>
-                  <strong>${{ totalPrice | number:'1.2-2' }}</strong>
+                  <strong>₹{{ totalPrice | number:'1.2-2' }}</strong>
                 </div>
               </div>
               <div class="summary-note">

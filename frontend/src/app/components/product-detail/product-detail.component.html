@@ -48,22 +48,12 @@
         <div class="detail-info-col">
           <span class="detail-category">Handcrafted Crochet</span>
           <h1 class="detail-title">{{ bouquet.name }}</h1>
-          <div class="detail-price">${{ bouquet.price | number:'1.2-2' }}</div>
+          <div class="detail-price">₹{{ bouquet.price | number:'1.2-2' }}</div>
 
           <div class="detail-divider"></div>
 
           <h3 class="detail-desc-label">About this Bouquet</h3>
           <p class="detail-desc">{{ bouquet.description }}</p>
-
-          <div class="detail-divider"></div>
-
-          <!-- Highlights -->
-          <ul class="detail-highlights">
-            <li>🧶 Premium yarn, handknitted stitch by stitch</li>
-            <li>🌿 Lasts forever — no watering needed</li>
-            <li>📦 Gift-ready packaging included</li>
-            <li>💝 Made with love and care</li>
-          </ul>
 
           <div class="detail-divider"></div>
 
@@ -77,17 +67,12 @@
               <a routerLink="/login" class="btn btn-primary btn-lg">
                 Please Login to Buy
               </a>
-            } @else if (!cartItem) {
-              <button class="btn btn-primary btn-lg" (click)="addToCart()" [disabled]="adding">
-                @if (adding) { ⏳ Adding... }
-                @else { 🛒 Add to Cart }
-              </button>
             } @else {
-              <div class="qty-controls detail-qty">
-                <button class="qty-btn" (click)="updateQuantity(-1)">−</button>
-                <span class="qty-val">{{ cartItem.quantity }}</span>
-                <button class="qty-btn" (click)="updateQuantity(1)">+</button>
-              </div>
+              <app-quantity-stepper [bouquetId]="bouquet.id" size="lg"></app-quantity-stepper>
+              <a routerLink="/checkout" class="btn btn-primary btn-lg"
+                [class.btn-disabled]="cartService.getQuantity(bouquet.id) === 0">
+                Buy Now
+              </a>
             }
 
             <a routerLink="/products" class="btn btn-secondary btn-lg">

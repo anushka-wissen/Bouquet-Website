@@ -20,17 +20,22 @@
            (click)="closeMenu()">Shop</a>
       </li>
       <li>
-        <a routerLink="/"
+        <a routerLink="/about"
+           routerLinkActive="active"
            (click)="closeMenu()">About Us</a>
       </li>
       <li>
-        <a routerLink="/"
+        <a routerLink="/contact"
+           routerLinkActive="active"
            (click)="closeMenu()">Contact</a>
       </li>
       <li class="mobile-login-only" *ngIf="!authService.isCustomerLoggedIn() && !authService.isLoggedIn()">
         <a routerLink="/login" class="btn btn-primary btn-sm" (click)="closeMenu()">
           Login
         </a>
+      </li>
+      <li class="mobile-login-only" *ngIf="authService.isCustomerLoggedIn()">
+        <a routerLink="/profile" (click)="closeMenu()">My Profile</a>
       </li>
       <li class="mobile-login-only" *ngIf="authService.isCustomerLoggedIn() || authService.isLoggedIn()">
         <a class="btn btn-secondary btn-sm" (click)="logoutCustomer()">
@@ -46,8 +51,13 @@
       </a>
       <!-- Show Profile & Logout if someone is logged in -->
       <div class="user-menu" *ngIf="authService.isCustomerLoggedIn() || authService.isLoggedIn()">
-        <span class="user-greeting" *ngIf="authService.isCustomerLoggedIn()">👤 {{ authService.getCustomerName() }}</span>
-        <a routerLink="/cart" class="btn btn-secondary btn-sm" *ngIf="authService.isCustomerLoggedIn()" style="margin-right: 0.5rem; border: none; padding: 0.4rem 0.6rem; font-size: 1.2rem;" title="Cart">🛒</a>
+        <a routerLink="/profile" class="nav-icon-btn" *ngIf="authService.isCustomerLoggedIn()" title="My Profile">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a routerLink="/cart" class="nav-icon-btn cart-btn" *ngIf="authService.isCustomerLoggedIn()" title="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        </a>
         <button class="btn btn-secondary btn-sm" (click)="logoutCustomer()">Logout</button>
       </div>
     </div>

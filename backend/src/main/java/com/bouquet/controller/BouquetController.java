@@ -35,6 +35,16 @@ public class BouquetController {
     }
 
     /**
+     * GET /api/bouquets/all
+     * Returns ALL bouquets including unavailable ones — ADMIN ONLY
+     */
+    @GetMapping("/all")
+    public ResponseEntity<List<Bouquet>> getAllBouquetsAdmin() {
+        List<Bouquet> bouquets = bouquetService.getAllBouquets();
+        return ResponseEntity.ok(bouquets);
+    }
+
+    /**
      * GET /api/bouquets/{id}
      * Returns one bouquet by ID — used on the Product Detail page
      */

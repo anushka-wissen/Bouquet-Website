@@ -78,6 +78,11 @@ export class AuthService {
     return localStorage.getItem(this.USER_ROLE) === 'customer';
   }
 
+  getCustomerUserId(): number | null {
+    const id = localStorage.getItem(this.CUSTOMER_USERID);
+    return id ? Number(id) : null;
+  }
+
   getCustomerName(): string | null {
     return localStorage.getItem(this.CUSTOMER_NAME);
   }

@@ -1,0 +1,115 @@
+<div class="profile-page">
+  <div class="profile-container fade-in-up">
+
+    @if (loading) {
+      <div class="spinner-wrapper"><div class="spinner"></div></div>
+    } @else if (!user) {
+      <div class="empty-state">
+        <p>Could not load profile. Please <a routerLink="/login">log in</a> again.</p>
+      </div>
+    } @else {
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="avatar">{{ user.name.charAt(0).toUpperCase() }}</div>
+        <div class="header-info">
+          <h1 class="profile-name">{{ user.name }}</h1>
+          <p class="profile-email">{{ user.email }}</p>
+        </div>
+      </div>
+
+      <!-- Profile Details Card -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Personal Information</h2>
+          @if (!editing) {
+            <button class="btn btn-secondary btn-sm" (click)="startEditing()">Edit</button>
+          }
+        </div>
+
+        @if (editSuccess) {
+          <div class="alert-success">Profile updated successfully!</div>
+        }
+
+        @if (!editing) {
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">Full Name</span>
+              <span class="info-value">{{ user.name }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Email Address</span>
+              <span class="info-value">{{ user.email }}</span>
+            </div>
+          </div>
+        } @else {
+          <form (ngSubmit)="saveProfile()" class="edit-form">
+            @if (editError) {
+              <div class="alert-error">{{ editError }}</div>
+            }
+            <div class="form-group">
+              <label for="editName">Full Name</label>
+              <input id="editName" type="text" class="form-control"
+                [(ngModel)]="editForm.name" name="editName" required />
+            </div>
+            <div class="form-group">
+              <label for="editEmail">Email Address</label>
+              <input id="editEmail" type="email" class="form-control"
+                [(ngModel)]="editForm.email" name="editEmail" required />
+            </div>
+            <div class="edit-actions">
+              <button type="submit" class="btn btn-primary btn-sm" [disabled]="saving">
+                @if (saving) { Saving... } @else { Save Changes }
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" (click)="cancelEditing()">Cancel</button>
+            </div>
+          </form>
+        }
+      </div>
+
+      <!-- Orders Section -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">My Orders</h2>
+        </div>
+
+        @if (ordersLoading) {
+          <div class="spinner-wrapper"><div class="spinner"></div></div>
+        } @else if (orders.length === 0) {
+          <div class="empty-orders">
+            <p>You haven't placed any orders yet.</p>
+            <a routerLink="/products" class="btn btn-primary btn-sm">Start Shopping</a>
+          </div>
+        } @else {
+          <div class="orders-list">
+            @for (order of orders; track order.id) {
+              <a [routerLink]="['/orders', order.id]" class="order-card">
+                <div class="order-card-left">
+                  @if (getFirstBouquetImage(order)) {
+                    <img [src]="getFirstBouquetImage(order)" alt="Order" class="order-thumb" />
+                  } @else {
+                    <div class="order-thumb-placeholder">🌸</div>
+                  }
+                  <div class="order-info">
+                    <p class="order-id">Order #{{ order.id }}</p>
+                    <p class="order-date">{{ formatDate(order.createdAt) }}</p>
+                    <p class="order-summary">{{ getItemCount(order) }} item{{ getItemCount(order) > 1 ? 's' : '' }} &middot; ₹{{ getOrderTotal(order) | number:'1.2-2' }}</p>
+                  </div>
+                </div>
+                <div class="order-card-right">
+                  <span class="status-badge"
+                    [class.status-processing]="order.status === 'PROCESSING'"
+                  [class.status-shipped]="order.status === 'SHIPPED'"
+                  [class.status-delivered]="order.status === 'DELIVERED'"
+                    [class.status-cancelled]="order.status === 'CANCELLED'"
+                  >{{ order.status }}</span>
+                  <span class="card-arrow">›</span>
+                </div>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { CommonModule } from '@angular/common';
 
 /**
  * AppComponent — the root component of the entire application.
@@ -10,31 +11,26 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NavbarComponent],
+  imports: [RouterOutlet, NavbarComponent, CommonModule],
   template: `
-    <!-- Navbar appears on every page -->
-    <app-navbar></app-navbar>
+    <!-- Navbar appears on every page except admin -->
+    <app-navbar *ngIf="!isAdminRoute()"></app-navbar>
 
     <!-- The current page component renders here based on the URL -->
     <main>
       <router-outlet></router-outlet>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <!-- Footer (hidden on admin) -->
+    <footer class="footer" *ngIf="!isAdminRoute()">
       <div class="container">
         <div class="footer-content">
           <div class="footer-brand">
-            <span class="footer-logo">🌸 Bloom & Thread</span>
+            <span class="footer-logo">🧶 WafflesKnit</span>
             <p>Handcrafted crochet bouquets made with love.</p>
           </div>
-          <div class="footer-links">
-            <a routerLink="/">Home</a>
-            <a routerLink="/products">Shop</a>
-            <a routerLink="/admin">Admin</a>
-          </div>
         </div>
-        <p class="footer-copy">© 2024 Bloom & Thread. All rights reserved.</p>
+        <p class="footer-copy">© 2026 WafflesKnit. All rights reserved.</p>
       </div>
     </footer>
   `,
@@ -87,4 +83,10 @@ import { NavbarComponent } from './components/navbar/navbar.component';
     }
   `]
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor(private router: Router) {}
+
+  isAdminRoute(): boolean {
+    return this.router.url.startsWith('/admin');
+  }
+}

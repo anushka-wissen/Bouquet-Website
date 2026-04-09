@@ -42,19 +42,19 @@
       </div>
     </div>
 
-    <div class="hero-image fade-in-up">
+    <a [routerLink]="heroBouquet ? '/products/' + heroBouquet.id : '/products'" class="hero-image fade-in-up">
       <div class="hero-img-frame">
         <img
-          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=560&q=85&fit=crop"
-          alt="Beautiful handcrafted crochet bouquet"
+          [src]="heroBouquet?.imageUrl || 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=560&q=85&fit=crop'"
+          [alt]="heroBouquet?.name || 'Beautiful handcrafted crochet bouquet'"
           loading="eager"
         />
         <div class="hero-tag">
-          <span>🌹 Rose Garden Bouquet</span>
-          <strong>$29.99</strong>
+          <span>🌹 {{ heroBouquet?.name || 'Rose Garden Bouquet' }}</span>
+          <strong>₹{{ heroBouquet?.price || '29.99' }}</strong>
         </div>
       </div>
-    </div>
+    </a>
   </div>
 </section>
 
@@ -129,10 +129,8 @@
               <h3 class="card-title">{{ bouquet.name }}</h3>
               <p class="card-desc">{{ bouquet.description | slice:0:80 }}...</p>
               <div class="card-footer">
-                <span class="card-price">${{ bouquet.price | number:'1.2-2' }}</span>
-                <a [routerLink]="['/products', bouquet.id]" class="btn btn-primary btn-sm">
-                  Add to Cart
-                </a>
+                <span class="card-price">₹{{ bouquet.price | number:'1.2-2' }}</span>
+                <app-quantity-stepper [bouquetId]="bouquet.id" size="sm"></app-quantity-stepper>
               </div>
             </div>
           </article>

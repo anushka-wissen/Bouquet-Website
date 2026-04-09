@@ -46,6 +46,14 @@ public class SecurityConfig {
                 // Anyone can place an order
                 .requestMatchers(HttpMethod.POST, "/api/orders").permitAll()
 
+                // Customer order endpoints
+                .requestMatchers(HttpMethod.GET, "/api/orders/user/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/orders/{id}").permitAll()
+                .requestMatchers(HttpMethod.PATCH, "/api/orders/{id}/cancel").permitAll()
+
+                // Customer profile endpoints
+                .requestMatchers("/api/users/**").permitAll()
+
                 // Anyone can try to log in
                 .requestMatchers("/api/auth/**").permitAll()
 

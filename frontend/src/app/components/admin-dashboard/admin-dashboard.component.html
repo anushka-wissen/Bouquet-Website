@@ -1,15 +1,23 @@
 <div class="dashboard">
 
-  <!-- Top Bar -->
+  <!-- Top Bar with nav tabs -->
   <header class="dash-header">
     <div class="dash-header-content">
       <div class="dash-brand">
-        <span>🌸</span>
+        <span>🧶</span>
         <div>
           <h1 class="dash-title">Admin Dashboard</h1>
-          <p class="dash-subtitle">Bloom &amp; Thread Management Portal</p>
+          <p class="dash-subtitle">WafflesKnit Management Portal</p>
         </div>
       </div>
+      <nav class="dash-nav">
+        <button class="nav-tab" [class.active]="activeTab === 'orders'" (click)="activeTab = 'orders'">
+          📋 View Orders
+        </button>
+        <button class="nav-tab" [class.active]="activeTab === 'bouquets'" (click)="activeTab = 'bouquets'">
+          💐 Manage Bouquets
+        </button>
+      </nav>
       <button class="btn btn-secondary logout-btn" (click)="logout()">
         🚪 Logout
       </button>
@@ -18,62 +26,51 @@
 
   <div class="dash-container">
 
-    <!-- Stats Cards -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <span class="stat-icon">📋</span>
-        <div>
-          <p class="stat-label">Total Orders</p>
-          <p class="stat-value">{{ orders.length }}</p>
-        </div>
-      </div>
-      <div class="stat-card">
-        <span class="stat-icon">⏳</span>
-        <div>
-          <p class="stat-label">Pending</p>
-          <p class="stat-value">{{ pendingCount }}</p>
-        </div>
-      </div>
-      <div class="stat-card">
-        <span class="stat-icon">✅</span>
-        <div>
-          <p class="stat-label">Confirmed</p>
-          <p class="stat-value">{{ confirmedCount }}</p>
-        </div>
-      </div>
-      <div class="stat-card highlight">
-        <span class="stat-icon">💰</span>
-        <div>
-          <p class="stat-label">Total Revenue</p>
-          <p class="stat-value">${{ totalRevenue | number:'1.2-2' }}</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tab Navigation -->
-    <div class="tab-nav">
-      <button
-        class="tab-btn"
-        [class.active]="activeTab === 'orders'"
-        (click)="activeTab = 'orders'"
-      >
-        📋 View Orders
-      </button>
-      <button
-        class="tab-btn"
-        [class.active]="activeTab === 'add-bouquet'"
-        (click)="activeTab = 'add-bouquet'; saveSuccess = false"
-      >
-        ➕ Add Bouquet
-      </button>
-    </div>
-
     <!-- ═══════ ORDERS TAB ═══════ -->
     @if (activeTab === 'orders') {
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">📋</span>
+          <div>
+            <p class="stat-label">Total Orders</p>
+            <p class="stat-value">{{ orders.length }}</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⏳</span>
+          <div>
+            <p class="stat-label">Processing</p>
+            <p class="stat-value">{{ processingCount }}</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🚚</span>
+          <div>
+            <p class="stat-label">Shipped</p>
+            <p class="stat-value">{{ shippedCount }}</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">✅</span>
+          <div>
+            <p class="stat-label">Delivered</p>
+            <p class="stat-value">{{ deliveredCount }}</p>
+          </div>
+        </div>
+        <div class="stat-card highlight">
+          <span class="stat-icon">💰</span>
+          <div>
+            <p class="stat-label">Total Revenue</p>
+            <p class="stat-value">₹{{ totalRevenue | number:'1.2-2' }}</p>
+          </div>
+        </div>
+      </div>
+
       <div class="tab-content fade-in-up">
         <div class="table-header">
           <h2 class="table-title">All Orders</h2>
-          <button class="btn btn-secondary btn-sm" (click)="loadOrders()">🔄 Refresh</button>
         </div>
 
         @if (ordersLoading) {
@@ -94,8 +91,7 @@
                   <th>#ID</th>
                   <th>Customer</th>
                   <th>Phone</th>
-                  <th>Bouquet</th>
-                  <th>Qty</th>
+                  <th>Items</th>
                   <th>Total</th>
                   <th>Status</th>
                   <th>Date</th>
@@ -109,33 +105,43 @@
                     <td>
                       <div class="customer-cell">
                         <strong>{{ order.customerName }}</strong>
-                        <small>{{ order.address | slice:0:40 }}...</small>
+                        <small>{{ order.email }}</small>
                       </div>
                     </td>
                     <td>{{ order.phone }}</td>
-                    <td>{{ order.bouquet ? order.bouquet.name : 'N/A' }}</td>
-                    <td class="td-center">{{ order.quantity }}</td>
-                    <td class="td-price">${{ getOrderTotal(order) | number:'1.2-2' }}</td>
+                    <td>
+                      @if (order.orderItems && order.orderItems.length > 0) {
+                        @for (item of order.orderItems; track item.id) {
+                          <div class="item-line">{{ item.bouquet?.name || 'N/A' }} x{{ item.quantity }}</div>
+                        }
+                      } @else {
+                        N/A
+                      }
+                    </td>
+                    <td class="td-price">₹{{ getOrderTotal(order) | number:'1.2-2' }}</td>
                     <td>
                       <span class="badge"
-                        [class.badge-pending]="order.status === 'PENDING'"
-                        [class.badge-confirmed]="order.status === 'CONFIRMED'"
-                        [class.badge-completed]="order.status === 'COMPLETED'"
+                        [class.badge-processing]="order.status === 'PROCESSING'"
+                        [class.badge-shipped]="order.status === 'SHIPPED'"
+                        [class.badge-delivered]="order.status === 'DELIVERED'"
                         [class.badge-cancelled]="order.status === 'CANCELLED'"
                       >{{ order.status }}</span>
                     </td>
                     <td class="td-date">{{ formatDate(order.createdAt) }}</td>
                     <td>
-                      <select
-                        class="status-select"
-                        [value]="order.status"
-                        (change)="updateStatus(order.id, $any($event.target).value)"
-                      >
-                        <option value="PENDING">Pending</option>
-                        <option value="CONFIRMED">Confirmed</option>
-                        <option value="COMPLETED">Completed</option>
-                        <option value="CANCELLED">Cancelled</option>
-                      </select>
+                      @if (order.status === 'DELIVERED' || order.status === 'CANCELLED') {
+                        <span class="status-final">—</span>
+                      } @else {
+                        <select
+                          class="status-select"
+                          [value]="order.status"
+                          (change)="updateStatus(order.id, $any($event.target).value)"
+                        >
+                          @for (opt of getAvailableStatuses(order); track opt.value) {
+                            <option [value]="opt.value">{{ opt.label }}</option>
+                          }
+                        </select>
+                      }
                     </td>
                   </tr>
                 }
@@ -146,69 +152,121 @@
       </div>
     }
 
-    <!-- ═══════ ADD BOUQUET TAB ═══════ -->
-    @if (activeTab === 'add-bouquet') {
+    <!-- ═══════ MANAGE BOUQUETS TAB ═══════ -->
+    @if (activeTab === 'bouquets') {
       <div class="tab-content fade-in-up">
-        <h2 class="table-title" style="margin-bottom: 2rem">Add New Bouquet</h2>
+
+        <div class="table-header">
+          <h2 class="table-title">All Bouquets</h2>
+          <button class="btn btn-primary btn-sm" (click)="openAddForm()">➕ Add Bouquet</button>
+        </div>
 
         @if (saveSuccess) {
-          <div class="alert-success">✅ Bouquet added successfully! It's now live in the shop.</div>
-        }
-        @if (saveError) {
-          <div class="alert-error">⚠️ {{ saveError }}</div>
+          <div class="alert-success">✅ Bouquet saved successfully!</div>
         }
 
-        <div class="add-form-layout">
-          <form (ngSubmit)="onAddBouquet()" class="add-form">
-
-            <div class="form-group">
-              <label for="bName">Bouquet Name *</label>
-              <input id="bName" type="text" class="form-control"
-                placeholder="e.g. Cherry Blossom Bunch"
-                [(ngModel)]="newBouquet.name" name="bName" required />
-            </div>
-
-            <div class="form-group">
-              <label for="bDesc">Description *</label>
-              <textarea id="bDesc" class="form-control" rows="4"
-                placeholder="Describe the bouquet — materials, style, occasion..."
-                [(ngModel)]="newBouquet.description" name="bDesc"></textarea>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="bPrice">Price (USD) *</label>
-                <input id="bPrice" type="number" class="form-control"
-                  placeholder="0.00" step="0.01" min="0"
-                  [(ngModel)]="newBouquet.price" name="bPrice" required />
+        <!-- Bouquet Form (Add / Edit) -->
+        @if (showBouquetForm) {
+          <div class="form-overlay">
+            <div class="form-card">
+              <div class="form-card-header">
+                <h3>{{ editingBouquet ? 'Edit Bouquet' : 'Add New Bouquet' }}</h3>
+                <button class="close-btn" (click)="cancelForm()">✕</button>
               </div>
-              <div class="form-group">
-                <label for="bAvail">Available?</label>
-                <select id="bAvail" class="form-control"
-                  [(ngModel)]="newBouquet.available" name="bAvail">
-                  <option [value]="true">Yes — Show in shop</option>
-                  <option [value]="false">No — Hide for now</option>
-                </select>
-              </div>
-            </div>
 
-            <div class="form-group">
-              <label for="bImg">Image URL</label>
-              <input id="bImg" type="url" class="form-control"
-                placeholder="https://..."
-                [(ngModel)]="newBouquet.imageUrl" name="bImg" />
-              @if (newBouquet.imageUrl) {
-                <img [src]="newBouquet.imageUrl" alt="Preview" class="img-preview" />
+              @if (saveError) {
+                <div class="alert-error">⚠️ {{ saveError }}</div>
               }
+
+              <form (ngSubmit)="onSaveBouquet()">
+                <div class="form-group">
+                  <label for="bName">Bouquet Name *</label>
+                  <input id="bName" type="text" class="form-control"
+                    placeholder="e.g. Cherry Blossom Bunch"
+                    [(ngModel)]="bouquetForm.name" name="bName" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="bDesc">Description</label>
+                  <textarea id="bDesc" class="form-control" rows="3"
+                    placeholder="Describe the bouquet…"
+                    [(ngModel)]="bouquetForm.description" name="bDesc"></textarea>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="bPrice">Price (₹) *</label>
+                    <input id="bPrice" type="number" class="form-control"
+                      placeholder="0.00" step="0.01" min="0"
+                      [(ngModel)]="bouquetForm.price" name="bPrice" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="bAvail">Available?</label>
+                    <select id="bAvail" class="form-control"
+                      [(ngModel)]="bouquetForm.available" name="bAvail">
+                      <option [value]="true">Yes — Show in shop</option>
+                      <option [value]="false">No — Hide for now</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="bImg">Image URL</label>
+                  <input id="bImg" type="url" class="form-control"
+                    placeholder="https://..."
+                    [(ngModel)]="bouquetForm.imageUrl" name="bImg" />
+                  @if (bouquetForm.imageUrl) {
+                    <img [src]="bouquetForm.imageUrl" alt="Preview" class="img-preview" />
+                  }
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn btn-secondary" (click)="cancelForm()">Cancel</button>
+                  <button type="submit" class="btn btn-primary"
+                    [disabled]="saving || !bouquetForm.name || !bouquetForm.price">
+                    @if (saving) { ⏳ Saving... }
+                    @else { {{ editingBouquet ? 'Update' : 'Add' }} Bouquet }
+                  </button>
+                </div>
+              </form>
             </div>
+          </div>
+        }
 
-            <button type="submit" class="btn btn-primary btn-add" [disabled]="saving || !newBouquet.name || !newBouquet.price">
-              @if (saving) { ⏳ Saving... }
-              @else { 🌸 Add Bouquet to Shop }
-            </button>
+        @if (bouquetsLoading) {
+          <div class="spinner-wrapper"><div class="spinner"></div></div>
+        }
 
-          </form>
-        </div>
+        @if (!bouquetsLoading && bouquets.length === 0) {
+          <div class="empty-state">
+            <p>💐 No bouquets yet. Click "Add Bouquet" to get started.</p>
+          </div>
+        }
+
+        @if (!bouquetsLoading && bouquets.length > 0) {
+          <div class="bouquet-list">
+            @for (b of bouquets; track b.id) {
+              <div class="bouquet-row" [class.unavailable]="!b.available">
+                <div class="bouquet-row-img">
+                  @if (b.imageUrl) {
+                    <img [src]="b.imageUrl" [alt]="b.name" />
+                  } @else {
+                    <span class="bouquet-img-placeholder">🌸</span>
+                  }
+                </div>
+                <div class="bouquet-row-info">
+                  <h3 class="bouquet-name">{{ b.name }}</h3>
+                  <p class="bouquet-desc">{{ b.description || 'No description' }}</p>
+                </div>
+                <p class="bouquet-price">₹{{ b.price | number:'1.2-2' }}</p>
+                <span class="avail-badge" [class.avail-yes]="b.available" [class.avail-no]="!b.available">
+                  {{ b.available ? 'Active' : 'Hidden' }}
+                </span>
+                <button class="btn btn-secondary btn-sm" (click)="openEditForm(b)">✏️ Edit</button>
+              </div>
+            }
+          </div>
+        }
       </div>
     }
 

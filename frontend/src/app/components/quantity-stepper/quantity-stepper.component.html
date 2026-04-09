@@ -1,0 +1,26 @@
+@if (quantity === 0) {
+  <button
+    type="button"
+    class="btn btn-primary"
+    [class.btn-sm]="size === 'sm'"
+    [class.btn-lg]="size === 'lg'"
+    (click)="onAddToCart($event)">
+    Add to Cart
+  </button>
+} @else {
+  <div class="qty-controls" [class.detail-qty]="size === 'lg'">
+    <button
+      type="button"
+      class="qty-btn"
+      (click)="onDecrement($event)">
+      −
+    </button>
+    <span class="qty-val">{{ quantity }}</span>
+    <button
+      type="button"
+      class="qty-btn"
+      (click)="onIncrement($event)">
+      +
+    </button>
+  </div>
+}
