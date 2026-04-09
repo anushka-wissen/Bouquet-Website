@@ -1,0 +1,138 @@
+<div class="order-page">
+  <div class="container">
+
+    <!-- Loading -->
+    @if (loading) {
+      <div class="spinner-wrapper"><div class="spinner"></div></div>
+    }
+
+    <!-- SUCCESS STATE -->
+    @if (submitted) {
+      <div class="success-card fade-in-up">
+        <div class="success-icon">🌸</div>
+        <h2>Order Placed Successfully!</h2>
+        <p>Thank you, <strong>{{ form.customerName }}</strong>! Your order has been received and is now <span class="badge badge-pending">PENDING</span>.</p>
+        <p class="success-detail">We'll contact you at <strong>{{ form.phone }}</strong> to confirm your order.</p>
+        <div class="success-actions">
+          <a routerLink="/products" class="btn btn-primary btn-lg">Continue Shopping</a>
+          <a routerLink="/" class="btn btn-secondary btn-lg">Go to Home</a>
+        </div>
+      </div>
+    }
+
+    <!-- ORDER FORM -->
+    @if (!loading && !submitted) {
+      <div class="order-layout fade-in-up">
+
+        <!-- Left: Form -->
+        <div class="form-col">
+          <div class="form-header">
+            <h1 class="form-title">Place Your Order</h1>
+            <p class="form-subtitle">Fill in your details and we'll prepare your bouquet with love 💝</p>
+          </div>
+
+          <!-- Error Alert -->
+          @if (error) {
+            <div class="alert-error">⚠️ {{ error }}</div>
+          }
+
+          <form (ngSubmit)="onSubmit()" #orderForm="ngForm">
+
+            <div class="form-group">
+              <label for="customerName">Full Name *</label>
+              <input
+                id="customerName"
+                type="text"
+                class="form-control"
+                placeholder="e.g. Priya Sharma"
+                [(ngModel)]="form.customerName"
+                name="customerName"
+                required
+                minlength="2"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input
+                id="phone"
+                type="tel"
+                class="form-control"
+                placeholder="e.g. +91 98765 43210"
+                [(ngModel)]="form.phone"
+                name="phone"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="address">Delivery Address *</label>
+              <textarea
+                id="address"
+                class="form-control"
+                placeholder="Full delivery address including city and pincode"
+                [(ngModel)]="form.address"
+                name="address"
+                required
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Quantity *</label>
+              <input
+                id="quantity"
+                type="number"
+                class="form-control"
+                [(ngModel)]="form.quantity"
+                name="quantity"
+                min="1"
+                max="20"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-full"
+              [disabled]="submitting || orderForm.invalid"
+            >
+              @if (submitting) { ⏳ Placing Order... }
+              @else { 🛍️ Place Order }
+            </button>
+
+          </form>
+        </div>
+
+        <!-- Right: Order Summary -->
+        @if (bouquet) {
+          <div class="summary-col">
+            <div class="order-summary">
+              <h3 class="summary-title">Order Summary</h3>
+              <img [src]="bouquet.imageUrl" [alt]="bouquet.name" class="summary-img" />
+              <div class="summary-info">
+                <p class="summary-name">{{ bouquet.name }}</p>
+                <p class="summary-unit">Unit Price: ${{ bouquet.price | number:'1.2-2' }}</p>
+                <div class="summary-qty">
+                  <span>Quantity:</span>
+                  <strong>{{ form.quantity }}</strong>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-total">
+                  <span>Total</span>
+                  <strong>${{ totalPrice | number:'1.2-2' }}</strong>
+                </div>
+              </div>
+              <div class="summary-note">
+                <span>📞</span>
+                <p>We'll call you to confirm your order and arrange payment.</p>
+              </div>
+            </div>
+          </div>
+        }
+
+      </div>
+    }
+
+  </div>
+</div>

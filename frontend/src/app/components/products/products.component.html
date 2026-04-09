@@ -1,0 +1,93 @@
+<div class="products-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <span class="page-eyebrow">🌸 Our Collection</span>
+      <h1 class="page-title">Shop All Bouquets</h1>
+      <p class="page-subtitle">Every bouquet is handcrafted with premium yarn and boundless care</p>
+
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search bouquets..."
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+
+    <!-- Loading Spinner -->
+    @if (loading) {
+      <div class="spinner-wrapper">
+        <div class="spinner"></div>
+      </div>
+    }
+
+    <!-- Error State -->
+    @if (error) {
+      <div class="error-state">
+        <p>⚠️ Could not load bouquets. Is the backend running?</p>
+      </div>
+    }
+
+    <!-- Results Count -->
+    @if (!loading && !error) {
+      <p class="results-count">Showing {{ filteredBouquets.length }} bouquet(s)</p>
+    }
+
+    <!-- Products Grid -->
+    @if (!loading && !error) {
+      <div class="products-grid">
+        @for (bouquet of filteredBouquets; track bouquet.id; let i = $index) {
+          <article class="product-card fade-in-up" [style.animation-delay]="(i * 0.07) + 's'">
+            <a [routerLink]="['/products', bouquet.id]" class="product-img-link">
+              <div class="product-img-wrapper">
+                <img [src]="bouquet.imageUrl" [alt]="bouquet.name" loading="lazy" />
+                <div class="product-img-overlay">
+                  <span class="overlay-btn">View Details</span>
+                </div>
+              </div>
+            </a>
+
+            <div class="product-info">
+              <h2 class="product-name">{{ bouquet.name }}</h2>
+              <p class="product-desc">{{ bouquet.description | slice:0:100 }}...</p>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-price">${{ bouquet.price | number:'1.2-2' }}</span>
+                  <span class="price-label">per bouquet</span>
+                </div>
+                <div class="product-actions">
+                  <a [routerLink]="['/products', bouquet.id]" class="btn btn-secondary btn-sm">
+                    Details
+                  </a>
+                  <a [routerLink]="['/products', bouquet.id]" class="btn btn-primary btn-sm">
+                    Add to Cart
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        }
+
+        <!-- Empty state when search finds nothing -->
+        @if (filteredBouquets.length === 0) {
+          <div class="no-results">
+            <span>🌷</span>
+            <p>No bouquets found for "{{ searchTerm }}"</p>
+            <button class="btn btn-secondary" (click)="searchTerm = ''; onSearch()">
+              Clear Search
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

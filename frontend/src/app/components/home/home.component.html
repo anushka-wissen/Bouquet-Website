@@ -1,0 +1,164 @@
+<!-- ═══════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-circles">
+    <span class="circle c1"></span>
+    <span class="circle c2"></span>
+    <span class="circle c3"></span>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-text fade-in-up">
+      <span class="hero-badge">✨ Handcrafted with Love</span>
+      <h1 class="hero-title">
+        Bouquets That<br>
+        <em>Last Forever</em>
+      </h1>
+      <p class="hero-desc">
+        Each crochet bouquet is lovingly handmade, petal by petal.
+        A timeless gift that never wilts — for every celebration, every season.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/products" class="btn btn-primary btn-lg">
+          Shop Now
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Handmade</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">5★</span>
+          <span class="stat-label">Customer Love</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Lasts Forever</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image fade-in-up">
+      <div class="hero-img-frame">
+        <img
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=560&q=85&fit=crop"
+          alt="Beautiful handcrafted crochet bouquet"
+          loading="eager"
+        />
+        <div class="hero-tag">
+          <span>🌹 Rose Garden Bouquet</span>
+          <strong>$29.99</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FEATURES STRIP
+════════════════════════════════════════════ -->
+<section class="features-strip">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">🧶</span>
+        <div>
+          <strong>100% Handmade</strong>
+          <p>Crafted stitch by stitch with premium yarn</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🌿</span>
+        <div>
+          <strong>Everlasting Beauty</strong>
+          <p>Never wilts — a gift that lasts forever</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📦</span>
+        <div>
+          <strong>Carefully Packed</strong>
+          <p>Gift-ready packaging for every order</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">💝</span>
+        <div>
+          <strong>Made with Love</strong>
+          <p>Personal care in every bouquet</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FEATURED BOUQUETS
+════════════════════════════════════════════ -->
+<section class="section featured-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-eyebrow">🌸 Our Collection</span>
+      <h2 class="section-title">Featured Bouquets</h2>
+      <p class="section-subtitle">A glimpse of our most-loved handcrafted arrangements</p>
+    </div>
+
+    <!-- Loading state -->
+    @if (loading) {
+      <div class="spinner-wrapper">
+        <div class="spinner"></div>
+      </div>
+    }
+
+    <!-- Bouquet cards grid -->
+    @if (!loading) {
+      <div class="bouquets-grid">
+        @for (bouquet of featuredBouquets; track bouquet.id; let i = $index) {
+          <article class="bouquet-card" [style.animation-delay]="(i * 0.1) + 's'">
+            <a [routerLink]="['/products', bouquet.id]" class="card-img-wrapper">
+              <img [src]="bouquet.imageUrl" [alt]="bouquet.name" loading="lazy" />
+              <div class="card-overlay">
+                <span>View Details →</span>
+              </div>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">{{ bouquet.name }}</h3>
+              <p class="card-desc">{{ bouquet.description | slice:0:80 }}...</p>
+              <div class="card-footer">
+                <span class="card-price">${{ bouquet.price | number:'1.2-2' }}</span>
+                <a [routerLink]="['/products', bouquet.id]" class="btn btn-primary btn-sm">
+                  Add to Cart
+                </a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="text-center" style="margin-top: 3rem;">
+        <a routerLink="/products" class="btn btn-secondary btn-lg">
+          View All Bouquets →
+        </a>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIAL / CTA BANNER
+════════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Ready to Spread Joy?</h2>
+      <p>Order a handcrafted crochet bouquet today — perfect for birthdays, weddings, and every special moment.</p>
+      <a routerLink="/products" class="btn btn-primary btn-lg">
+        🌸 Start Shopping
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+<div class="detail-page">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>›</span>
+      <a routerLink="/products">Shop</a>
+      @if (bouquet) {
+        <span>›</span>
+        <span class="breadcrumb-current">{{ bouquet.name }}</span>
+      }
+    </nav>
+
+    <!-- Loading -->
+    @if (loading) {
+      <div class="spinner-wrapper"><div class="spinner"></div></div>
+    }
+
+    <!-- Error -->
+    @if (error) {
+      <div class="error-box">
+        <h2>Bouquet not found 🌷</h2>
+        <p>The bouquet you're looking for may no longer be available.</p>
+        <a routerLink="/products" class="btn btn-primary">Back to Shop</a>
+      </div>
+    }
+
+    <!-- Product Detail Layout -->
+    @if (!loading && !error && bouquet) {
+      <div class="detail-layout fade-in-up">
+
+        <!-- Left: Image -->
+        <div class="detail-image-col">
+          <div class="detail-img-frame">
+            <img [src]="bouquet.imageUrl" [alt]="bouquet.name" />
+            <div class="img-badge">
+              @if (bouquet.available) {
+                <span class="badge-avail">✅ In Stock</span>
+              } @else {
+                <span class="badge-avail unavail">❌ Unavailable</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Info -->
+        <div class="detail-info-col">
+          <span class="detail-category">Handcrafted Crochet</span>
+          <h1 class="detail-title">{{ bouquet.name }}</h1>
+          <div class="detail-price">${{ bouquet.price | number:'1.2-2' }}</div>
+
+          <div class="detail-divider"></div>
+
+          <h3 class="detail-desc-label">About this Bouquet</h3>
+          <p class="detail-desc">{{ bouquet.description }}</p>
+
+          <div class="detail-divider"></div>
+
+          <!-- Highlights -->
+          <ul class="detail-highlights">
+            <li>🧶 Premium yarn, handknitted stitch by stitch</li>
+            <li>🌿 Lasts forever — no watering needed</li>
+            <li>📦 Gift-ready packaging included</li>
+            <li>💝 Made with love and care</li>
+          </ul>
+
+          <div class="detail-divider"></div>
+
+          <!-- Action Buttons -->
+          <div class="detail-actions">
+            @if (!bouquet.available) {
+              <button class="btn btn-primary btn-lg" disabled>
+                Currently Unavailable
+              </button>
+            } @else if (!authService.isCustomerLoggedIn()) {
+              <a routerLink="/login" class="btn btn-primary btn-lg">
+                Please Login to Buy
+              </a>
+            } @else if (!cartItem) {
+              <button class="btn btn-primary btn-lg" (click)="addToCart()" [disabled]="adding">
+                @if (adding) { ⏳ Adding... }
+                @else { 🛒 Add to Cart }
+              </button>
+            } @else {
+              <div class="qty-controls detail-qty">
+                <button class="qty-btn" (click)="updateQuantity(-1)">−</button>
+                <span class="qty-val">{{ cartItem.quantity }}</span>
+                <button class="qty-btn" (click)="updateQuantity(1)">+</button>
+              </div>
+            }
+
+            <a routerLink="/products" class="btn btn-secondary btn-lg">
+              ← Back to Shop
+            </a>
+          </div>
+        </div>
+
+      </div>
+    }
+
+  </div>
+</div>

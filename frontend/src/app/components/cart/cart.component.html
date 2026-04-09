@@ -1,0 +1,63 @@
+<div class="cart-page">
+  <div class="cart-container fade-in-up">
+    <h1 class="cart-title">Your Cart 🛒</h1>
+
+    @if (!authService.isCustomerLoggedIn()) {
+      <div class="empty-state">
+        <p>Please <a routerLink="/login">log in</a> to view your cart.</p>
+      </div>
+    } @else if (loading) {
+      <div class="spinner-wrapper"><div class="spinner"></div></div>
+    } @else if (error) {
+      <div class="alert-error">⚠️ {{ error }}</div>
+    } @else if (cartItems.length === 0) {
+      <div class="empty-state">
+        <p>Your cart is empty.</p>
+        <a routerLink="/products" class="btn btn-primary mt-3">Shop Bouquets</a>
+      </div>
+    } @else {
+      <div class="cart-content">
+        <div class="cart-items">
+          @for (item of cartItems; track item.id) {
+            <div class="cart-item">
+              <img [src]="item.bouquetImageUrl" alt="{{ item.bouquetName }}" class="item-img" />
+              <div class="item-details">
+                <h3>{{ item.bouquetName }}</h3>
+                <p class="item-price">${{ item.bouquetPrice | number:'1.2-2' }}</p>
+                <button class="btn-text btn-remove" (click)="removeItem(item.bouquetId)">Remove</button>
+              </div>
+              <div class="item-actions">
+                <div class="qty-controls">
+                  <button class="qty-btn" (click)="updateQuantity(item, -1)" [disabled]="item.quantity <= 1">−</button>
+                  <span class="qty-val">{{ item.quantity }}</span>
+                  <button class="qty-btn" (click)="updateQuantity(item, 1)">+</button>
+                </div>
+                <div class="item-total">
+                  ${{ (item.bouquetPrice * item.quantity) | number:'1.2-2' }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="cart-summary">
+          <h2>Order Summary</h2>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>${{ getTotal() | number:'1.2-2' }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <hr />
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span>${{ getTotal() | number:'1.2-2' }}</span>
+          </div>
+          <button class="btn btn-primary w-100" (click)="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

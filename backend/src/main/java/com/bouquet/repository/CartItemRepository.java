@@ -1,0 +1,15 @@
+package com.bouquet.repository;
+
+import com.bouquet.entity.CartItem;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface CartItemRepository extends JpaRepository<CartItem, Long> {
+    List<CartItem> findByUserId(Long userId);
+    Optional<CartItem> findByUserIdAndBouquetId(Long userId, Long bouquetId);
+    void deleteByUserIdAndBouquetId(Long userId, Long bouquetId);
+}

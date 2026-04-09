@@ -1,0 +1,50 @@
+<div class="login-page">
+  <div class="login-card fade-in-up">
+    <div class="login-header">
+      <span class="login-logo">🌸</span>
+      <h1 class="login-title">Admin Panel</h1>
+      <p class="login-subtitle">Bloom &amp; Thread — Management Portal</p>
+    </div>
+
+    @if (error) {
+      <div class="login-error">⚠️ {{ error }}</div>
+    }
+
+    <form (ngSubmit)="onLogin()" class="login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          class="form-control"
+          placeholder="admin"
+          [(ngModel)]="username"
+          name="username"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          placeholder="••••••••"
+          [(ngModel)]="password"
+          name="password"
+          required
+          autocomplete="current-password"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary login-btn" [disabled]="loading || !username || !password">
+        @if (loading) { ⏳ Logging in... }
+        @else { 🔓 Login }
+      </button>
+    </form>
+
+    <p class="login-hint">Default: admin / admin123</p>
+  </div>
+</div>
